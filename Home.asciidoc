@@ -55,6 +55,7 @@ repo= 'prabirshrestha/asyncomplete-lsp.vim'
 repo='tpope/vim-fugitive'
 
 "statusline
+
   set statusline=%<     " 行が長すぎるときに切り詰める位置
   set statusline+=%m    " %m 修正フラグ
   set statusline+=%r    " %r 読み込み専用フラグ

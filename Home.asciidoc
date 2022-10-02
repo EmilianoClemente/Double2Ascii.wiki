@@ -80,3 +80,39 @@ repo='tpope/vim-fugitive'
 "asyncgrep
 nnoremap ,grep :term<CR>vim<CR>q:ivim<space>**/*\|cw<esc>
 
+" ステータスラインの表示
+set statusline=%<     " 行が長すぎるときに切り詰める位置
+set statusline+=%r    " %r 読み込み専用フラグ
+set statusline+=%h    " %h ヘルプバッファフラグ
+set statusline+=%w    " %w プレビューウィンドウフラグ
+set statusline+=\ 
+set statusline+=%{toupper(mode())}
+set statusline+=\ 
+set statusline+=%1*
+set statusline+=\ 
+set statusline+=%f    " バッファ内のファイルのフルパス
+set statusline+=%m    " %m 修正フラグ
+set statusline+=%=    " 左寄せ項目と右寄せ項目の区切り
+set statusline+=%0*
+set statusline+=\  
+set statusline+=%{(&fenc!=''?&fenc:&enc)}  " fencとffを表示
+set statusline+=\  
+set statusline+=\|\   " 区切り
+set statusline+=%2l   " 何行目にカーソルがあるか
+set statusline+=:
+set statusline+=%2c    " 何列目にカーソルがあるか
+set statusline+=%V    " 画面上の何列目にカーソルがあるか
+set statusline+=\|\   " 区切り
+set statusline+=%P    " ファイル内の何％の位置にあるか
+set statusline+=%{fugitive#statusline()}  " Gitのブランチ名を表示
+
+function! SetModeColor()
+    if mode()=~'n'
+        hi StatusLine ctermfg=Black ctermbg=LightGreen
+    else
+        hi StatusLine ctermfg=Black ctermbg=LightBlue
+    endif
+endfunction
+
+autocmd ModeChanged * call SetModeColor()
+

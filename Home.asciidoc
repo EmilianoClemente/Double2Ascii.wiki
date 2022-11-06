@@ -116,3 +116,14 @@ nnoremap ,grep :term<CR>vim<CR>q:ivim<space>**/*\|cw<esc>
 
     autocmd ModeChanged * call SetModeColor()
 
+"gui config
+set guioptions-=r
+set guioptions-=l
+set guioptions-=L
+set guioptions-=m
+set guioptions-=T
+set guifont=cica:h10
+highlight Comment term=bold ctermfg=11 gui=underline
+set columns=120
+set lines=45
+

@@ -1,6 +1,11 @@
 Welcome to the Double2Ascii wiki!
 Just use this wiki as a private memo.
 
+# How to make clangd recognize the include path
+
+    compile_flags.txt
+    -I./includes/
+
 
 ".vimrc
 

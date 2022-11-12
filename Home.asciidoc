@@ -3,6 +3,7 @@ Just use this wiki as a private memo.
 
 
 ".vimrc
+
     nnoremap <C-]>  :sp<CR><C-w>j<C-]>
     set foldmethod=indent
     set formatoptions-=ro
@@ -27,6 +28,7 @@ Just use this wiki as a private memo.
 
 
 "dein.toml
+
     [[plugins]]
     repo = 'ctrlpvim/ctrlp.vim'
     [[plugins]]
